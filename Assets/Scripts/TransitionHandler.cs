@@ -8,29 +8,34 @@ public class TransitionHandler : MonoBehaviour
     public static TransitionHandler Instance { get; private set; }
 
     [Header("References")]
-    [SerializeField] private CanvasGroup _panel; // full-screen black Image with a CanvasGroup, intended to persist across scenes
+    [SerializeField] private CanvasGroup _panel; // full-screen black Image with a CanvasGroup
 
     [Header("Fade")]
-    [SerializeField, Min(0.01f)] private float _fadeDuration = 1f; // defaults
+    [SerializeField, Min(0.01f)] private float _fadeDuration = 1f;
     [SerializeField] private bool _fadeInOnStart = true;
+    [SerializeField, Min(0f)] private float _startDelay = 0.5f; // settles first frames before fading in
+
+    private const float MaxFrameTime = 0.05f; // caps hitch frames so they don't skip fades
 
     private bool _isTransitioning;
 
     private void Awake()
     {
-        if (Instance != null && Instance != this) // singleton pattern
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        SetAlpha(1f); // starts fully black
+        SetAlpha(_fadeInOnStart ? 1f : 0f); // black only when fading in
     }
 
-    private void Start()
+    private IEnumerator Start() // waits out the loading hitches, then fades in
     {
-        if (Instance == this && _fadeInOnStart) StartCoroutine(FadeIn(_fadeDuration));
+        if (Instance != this || !_fadeInOnStart) yield break;
+        for (float t = 0f; t < _startDelay; t += Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime)) yield return null;
+        yield return FadeIn(_fadeDuration);
     }
 
     public void LoadScene(string sceneName) // fade out, load, fade in
@@ -57,7 +62,7 @@ public class TransitionHandler : MonoBehaviour
     {
         float start = _panel.alpha;
         _panel.blocksRaycasts = true;
-        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < duration; t += Mathf.Min(Time.unscaledDeltaTime, MaxFrameTime))
         {
             _panel.alpha = Mathf.SmoothStep(start, target, t / duration);
             yield return null;
