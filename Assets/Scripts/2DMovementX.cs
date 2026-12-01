@@ -51,7 +51,7 @@ public class SimpleSideMovement2D : MonoBehaviour
 
     private void FlipCharacterX()
     {
-        if (_moveInput != 0f) _SpriteRenderer.flipX = _moveInput < 0f;
+        if (_moveInput != 0f) _SpriteRenderer.flipX = _moveInput > 0f;
     }
 
     private void FixedUpdate() => _rb.linearVelocity = new Vector2(_moveInput * _moveSpeed, _rb.linearVelocity.y);

@@ -1,10 +1,13 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Interaction : MonoBehaviour
 {
     private IInteracble InteractableInRange;
+    public AudioClip Notifaction;
 
+    public AudioSource Noti;
     public GameObject interactIcon;
     void Start()
     {
@@ -22,8 +25,10 @@ public class Interaction : MonoBehaviour
     {
         if(collision.TryGetComponent(out IInteracble interactable) && interactable.Caninteract())
         {
+            
             InteractableInRange = interactable;
             interactIcon.SetActive(true);
+            Noti.PlayOneShot(Notifaction);
         }
     }
 

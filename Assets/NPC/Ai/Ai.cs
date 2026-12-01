@@ -5,17 +5,17 @@ using UnityEngine.Rendering;
 
 public class Ai : MonoBehaviour, IInteracble
 {
+    private dialogueController dialogueUI;
+
     public AIDialogue DialogueData;
-    public GameObject DialoguePanel;
-
-
-    public TMP_Text dialogueText;
-    public GameObject interactIcon;
-
-
 
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
+
+    private void Start()
+    {
+        dialogueUI = dialogueController.Instance;
+    }
 
     public bool Caninteract()
     {
@@ -38,11 +38,11 @@ public class Ai : MonoBehaviour, IInteracble
     {
         isDialogueActive = true;
         dialogueIndex = 0;
-        interactIcon.SetActive(false);
-        DialoguePanel.SetActive(true);
+        dialogueUI.setInteractIcon(false);
+        dialogueUI.ShowDialogueUI(true);
 
-        StartCoroutine(TypeLine());
-  
+        displaycurrentline();
+
     }
 
         void NextLine()
@@ -50,12 +50,28 @@ public class Ai : MonoBehaviour, IInteracble
         if (isTyping)
         {
             StopAllCoroutines();
-            dialogueText.SetText(DialogueData.dialogueLines[dialogueIndex]);
+            dialogueUI.SetDialogueText(DialogueData.dialogueLines[dialogueIndex]);
             isTyping = false;
+            return;
         }
-        else if (++dialogueIndex <  DialogueData.dialogueLines.Length)
+
+        //clear choices
+        dialogueUI.clearchoices();
+
+        //check if choices && display them
+
+        foreach(DialogueChoice dialogueChoice in DialogueData.choices)
         {
-            StartCoroutine(TypeLine());
+            if(dialogueChoice.dialogueIndex == dialogueIndex)
+            {
+                //display choices
+                displaychoices(dialogueChoice);
+                return;
+            }
+        }
+        if (++dialogueIndex <  DialogueData.dialogueLines.Length)
+        {
+            displaycurrentline();
         }
         else
         {
@@ -66,27 +82,46 @@ public class Ai : MonoBehaviour, IInteracble
     IEnumerator TypeLine()
     {
         isTyping = true;
-        dialogueText.SetText("");
+        dialogueUI.SetDialogueText("");
 
-        foreach(char letter in DialogueData.dialogueLines[dialogueIndex])
+        foreach (char letter in DialogueData.dialogueLines[dialogueIndex])
         {
-            dialogueText.text += letter;
+            dialogueUI.SetDialogueText(dialogueUI.dialogueText.text += letter);
+            Debug.Log(letter);
             yield return new WaitForSeconds(DialogueData.TypingSpeed);
-            NextLine();
-
-
         }
 
         isTyping = false;
+
     }
 
+    void displaychoices(DialogueChoice choice)
+    {
+        for (int i = 0; i < choice.choices.Length; i++)
+        {
+            int nextIndex = choice.nextDialogueIndexes[i];
+            dialogueUI.CreateChoiceButton(choice.choices[i], () => chooseOption(nextIndex));
+        }
+    }
 
+    void chooseOption(int nextIndex)
+    {
+        dialogueIndex = nextIndex;
+        dialogueUI.clearchoices();
+        displaycurrentline();
+    }
+
+    void displaycurrentline()
+    {
+        StopAllCoroutines();
+        StartCoroutine(TypeLine());
+    }
 
     public void EndDialogue()
     {
         StopAllCoroutines();
         isDialogueActive = false;
-        dialogueText.SetText("");
-        DialoguePanel.SetActive(false);
+        dialogueUI.SetDialogueText("");
+        dialogueUI.ShowDialogueUI(false);
     }
 }
