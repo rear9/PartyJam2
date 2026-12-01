@@ -1848,6 +1848,7 @@ RectTransform:
   - {fileID: 1600922190}
   - {fileID: 786366181}
   - {fileID: 867294948}
+  - {fileID: 1577693321}
   m_Father: {fileID: 2126061844}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3294,6 +3295,73 @@ Transform:
   - {fileID: 1599324130}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -0.092, z: 0}
+--- !u!1 &1121102771
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1121102772}
+  - component: {fileID: 1121102773}
+  m_Layer: 0
+  m_Name: QTEManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1121102772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121102771}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.21688, y: -0.17553, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1121102773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121102771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a66604cf820601a4d8d26cb8a61c7eca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QTEManager
+  _qtePrefab: {fileID: 4864619884870743971, guid: eb119c3cd337d014787cfeb35bd25f8b, type: 3}
+  _qteContainer: {fileID: 1577693321}
+  _prompts:
+  - sprite: {fileID: 21300000, guid: 183f89225a4d630468c55207ea6de7aa, type: 3}
+    key: 37
+  - sprite: {fileID: 21300000, guid: 1792a903a1ffe7f4b952a08d5d7146c0, type: 3}
+    key: 15
+  - sprite: {fileID: 21300000, guid: 022fd7b394ade7b4494cc5425434ffb8, type: 3}
+    key: 33
+  - sprite: {fileID: 21300000, guid: 0ad9bf327436c4e46896df2216c1584b, type: 3}
+    key: 18
+  - sprite: {fileID: 21300000, guid: 1d88f68e0c3928c4180393c552251cd9, type: 3}
+    key: 31
+  - sprite: {fileID: 21300000, guid: 7b3dfb91f3d6d864b9aca438e0282317, type: 3}
+    key: 19
+  _shrinkDuration: 1
+  _timingWindow: 0.1
+  _onSuccess:
+    m_PersistentCalls:
+      m_Calls: []
+  _onMiss:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1157049556
 GameObject:
   m_ObjectHideFlags: 0
@@ -4343,6 +4411,41 @@ MonoBehaviour:
   _hoverVolumeRange: {x: 0.8, y: 1}
   _clickPitchRange: {x: 0.95, y: 1.05}
   _clickVolumeRange: {x: 0.9, y: 1}
+--- !u!1 &1577693320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1577693321}
+  m_Layer: 5
+  m_Name: QTEs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1577693321
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577693320}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 566822402}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1594862313
 GameObject:
   m_ObjectHideFlags: 0
@@ -6112,6 +6215,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AI
       objectReference: {fileID: 0}
+    - target: {fileID: 5448070889138475570, guid: f106b8f8b79bc6d468f0c1a4bf911e71, type: 3}
+      propertyPath: _followSharpness
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5527406362384060634, guid: f106b8f8b79bc6d468f0c1a4bf911e71, type: 3}
       propertyPath: _player
       value: 
@@ -6180,6 +6287,7 @@ SceneRoots:
   - {fileID: 1830279386}
   - {fileID: 5071521452458966272}
   - {fileID: 2126061844}
+  - {fileID: 1121102772}
   - {fileID: 1594862316}
   - {fileID: 1174870943}
   - {fileID: 680740482}
